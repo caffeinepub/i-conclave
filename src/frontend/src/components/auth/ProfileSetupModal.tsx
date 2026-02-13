@@ -16,6 +16,7 @@ export default function ProfileSetupModal() {
   const saveProfile = useSaveCallerMemberProfile();
   const [name, setName] = useState('');
   const [bio, setBio] = useState('');
+  const [email, setEmail] = useState('');
 
   const isAuthenticated = !!identity;
   const canSetupProfile = isApproved || isAdmin;
@@ -25,8 +26,17 @@ export default function ProfileSetupModal() {
     if (!showProfileSetup) {
       setName('');
       setBio('');
+      setEmail('');
     }
   }, [showProfileSetup]);
+
+  const isValidEmail = (email: string): boolean => {
+    if (!email) return true; // Optional field
+    const trimmed = email.trim();
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(trimmed);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,8 +45,18 @@ export default function ProfileSetupModal() {
       return;
     }
 
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && !isValidEmail(trimmedEmail)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
     try {
-      await saveProfile.mutateAsync({ name: name.trim(), bio: bio.trim() });
+      await saveProfile.mutateAsync({
+        name: name.trim(),
+        bio: bio.trim(),
+        email: trimmedEmail || undefined,
+      });
       toast.success('Welcome to I Conclave!');
     } catch (error) {
       console.error('Failed to save profile:', error);
@@ -75,6 +95,20 @@ export default function ProfileSetupModal() {
               rows={3}
               disabled={saveProfile.isPending}
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">Email (optional)</Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your.email@example.com"
+              disabled={saveProfile.isPending}
+            />
+            <p className="text-xs text-muted-foreground">
+              Email is only used for admin lookup and is not used for authentication.
+            </p>
           </div>
           <Button type="submit" className="w-full" disabled={saveProfile.isPending}>
             {saveProfile.isPending ? 'Saving...' : 'Continue'}

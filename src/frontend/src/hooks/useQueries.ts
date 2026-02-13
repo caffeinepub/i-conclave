@@ -107,6 +107,26 @@ export function useRecoverHost() {
   });
 }
 
+// Grant Admin by Email
+export function useGrantAdminByEmail() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (email: string) => {
+      if (!actor) throw new Error('Actor not available');
+      return actor.grantAdminByEmail(email);
+    },
+    onSuccess: () => {
+      // Invalidate all admin-related queries so UI updates immediately
+      queryClient.invalidateQueries({ queryKey: ['isAdmin'] });
+      queryClient.invalidateQueries({ queryKey: ['approvals'] });
+      queryClient.invalidateQueries({ queryKey: ['members'] });
+      queryClient.invalidateQueries({ queryKey: ['canRecoverHost'] });
+    },
+  });
+}
+
 // Ideas queries
 export function useGetAllIdeas() {
   const { actor, isFetching } = useActor();

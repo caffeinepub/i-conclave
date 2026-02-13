@@ -33,6 +33,7 @@ export const Idea = IDL.Record({
 export const MemberProfile = IDL.Record({
   'bio' : IDL.Text,
   'name' : IDL.Text,
+  'email' : IDL.Opt(IDL.Text),
 });
 export const Comment = IDL.Record({
   'content' : IDL.Text,
@@ -60,6 +61,11 @@ export const idlService = IDL.Service({
       [IDL.Nat],
       [],
     ),
+  'findMemberByEmail' : IDL.Func(
+      [IDL.Text],
+      [IDL.Opt(IDL.Principal)],
+      ['query'],
+    ),
   'getAllIdeas' : IDL.Func([], [IDL.Vec(Idea)], ['query']),
   'getCallerMemberProfile' : IDL.Func([], [IDL.Opt(MemberProfile)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
@@ -71,6 +77,7 @@ export const idlService = IDL.Service({
       [IDL.Opt(MemberProfile)],
       ['query'],
     ),
+  'grantAdminByEmail' : IDL.Func([IDL.Text], [], []),
   'initialize' : IDL.Func([], [], []),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'isCallerApproved' : IDL.Func([], [IDL.Bool], ['query']),
@@ -107,7 +114,11 @@ export const idlFactory = ({ IDL }) => {
     'progress' : IDL.Nat,
     'timestamp' : Time,
   });
-  const MemberProfile = IDL.Record({ 'bio' : IDL.Text, 'name' : IDL.Text });
+  const MemberProfile = IDL.Record({
+    'bio' : IDL.Text,
+    'name' : IDL.Text,
+    'email' : IDL.Opt(IDL.Text),
+  });
   const Comment = IDL.Record({
     'content' : IDL.Text,
     'author' : IDL.Principal,
@@ -134,6 +145,11 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Nat],
         [],
       ),
+    'findMemberByEmail' : IDL.Func(
+        [IDL.Text],
+        [IDL.Opt(IDL.Principal)],
+        ['query'],
+      ),
     'getAllIdeas' : IDL.Func([], [IDL.Vec(Idea)], ['query']),
     'getCallerMemberProfile' : IDL.Func(
         [],
@@ -149,6 +165,7 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Opt(MemberProfile)],
         ['query'],
       ),
+    'grantAdminByEmail' : IDL.Func([IDL.Text], [], []),
     'initialize' : IDL.Func([], [], []),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'isCallerApproved' : IDL.Func([], [IDL.Bool], ['query']),

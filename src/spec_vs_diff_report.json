@@ -1,13 +1,22 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-13T20:39:51.776Z",
-  "summary": "Frontend adds React Query hooks (canRecoverHost/recoverHost) and an Admin Approvals access-denied UI with a “Claim Host Access” CTA, loading state, and toast feedback. Backend adds a recoverHost API and a safety check based on tracking a lastKnownAdmin, but the diff snippet does not show the required backend query API (canRecoverHost) that the frontend calls.",
+  "generatedAt": "2026-02-13T20:58:08.845Z",
+  "summary": "Frontend work for optional profile email capture and an admin grant-by-email UI + React Query mutation is present. Backend shows a profile schema migration adding an optional email field, but the required email->Principal lookup/indexing behavior and the admin-only grant-by-email method are not evidenced in the provided backend diff summary. Additional backend changes related to host recovery/admin tracking appear beyond the request.",
   "missing_requirements": [
     {
-      "id": "REQ-12",
-      "requirement": "Backend exposes a new query/API to deterministically indicate whether host recovery is allowed (used by frontend as actor.canRecoverHost).",
-      "reason": "Frontend calls actor.canRecoverHost(), but the backend diff excerpt only shows recoverHost() being added; no canRecoverHost query/API is shown in the provided backend/main.mo snippet (diff is truncated, so it may exist, but there is no evidence).",
+      "id": "REQ-18",
+      "requirement": "Maintain a case-insensitive, trimmed email lookup index from email -> Principal when saving member profiles; update/clear the index on email change so stale mappings are not retained; email not used for auth.",
+      "reason": "Diff shows MemberProfile being migrated to include an optional email field, but no evidence of a persistent lookup/index, normalization (trim/lowercase), or index maintenance on updates/clears when profiles are saved.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "requirement": "Add an admin-only backend method that takes an email string and grants host/admin role to the Principal mapped to that email, with clear unauthorized and not-found errors.",
+      "reason": "Frontend adds a mutation calling actor.grantAdminByEmail(email), but the backend diff excerpt does not show a corresponding grantAdminByEmail method nor its admin-only authorization and not-found handling.",
       "evidence": [
         "frontend/src/hooks/useQueries.ts",
         "backend/main.mo (truncated)"
@@ -16,17 +25,27 @@
   ],
   "hallucinated_features": [
     {
-      "description": "Introduced a pendingHostRecovery Map state for “Pending Host Recovery Requests”.",
-      "reason": "The BuildRequest/requirements only ask for a safe host recovery claim/reset API and a query/mutation UI path; no requirement mentions storing pending host recovery requests or request timestamps.",
+      "description": "Introduced/modified host recovery logic to depend on tracking a \"lastKnownAdmin\" and a hasActiveAdmin() check, including new trapping behavior to prevent recovery if an active admin exists.",
+      "reason": "This behavior is not part of REQ-18 through REQ-22 (which focus on email association and admin grant-by-email).",
       "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "description": "Added a backend migration module file to handle upgrading MemberProfile structure.",
+      "reason": "REQ-18 requires backward compatibility, but a separate migration module/file is not explicitly requested and may conflict with the stated constraint that all backend logic remain in backend/main.mo.",
+      "evidence": [
+        "backend/migration.mo",
         "backend/main.mo (truncated)"
       ]
     }
   ],
-  "confidence": 0.62,
+  "confidence": 0.72,
   "changed_files": [
     "backend/main.mo",
+    "backend/migration.mo",
     "frontend-file-summaries.txt",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
     "frontend/src/hooks/useQueries.ts",
     "frontend/src/pages/AdminApprovalsPage.tsx",
     "project_state.json"

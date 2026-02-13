@@ -30,6 +30,7 @@ export interface Idea {
 export interface MemberProfile {
     bio: string;
     name: string;
+    email?: string;
 }
 export enum ApprovalStatus {
     pending = "pending",
@@ -53,6 +54,7 @@ export interface backendInterface {
     assignRole(user: Principal, role: UserRole): Promise<void>;
     canRecoverHost(): Promise<boolean>;
     createIdea(title: string, description: string, tags: Array<string> | null): Promise<bigint>;
+    findMemberByEmail(email: string): Promise<Principal | null>;
     getAllIdeas(): Promise<Array<Idea>>;
     getCallerMemberProfile(): Promise<MemberProfile | null>;
     getCallerUserRole(): Promise<UserRole>;
@@ -60,6 +62,7 @@ export interface backendInterface {
     getIdea(ideaId: bigint): Promise<Idea | null>;
     getMemberIdeas(member: Principal): Promise<Array<Idea>>;
     getMemberProfile(user: Principal): Promise<MemberProfile | null>;
+    grantAdminByEmail(email: string): Promise<void>;
     initialize(): Promise<void>;
     isCallerAdmin(): Promise<boolean>;
     isCallerApproved(): Promise<boolean>;

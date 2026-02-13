@@ -1,13 +1,13 @@
 # Specification
 
 ## Summary
-**Goal:** Add a safe “host recovery” flow so the currently signed-in user can regain host/admin controls only when it’s explicitly allowed.
+**Goal:** Allow an admin/host to grant host/admin access to a member by looking them up via a contact email saved on the member’s profile.
 
 **Planned changes:**
-- Backend: Add an authenticated host recovery API that lets the caller claim/reset host/admin privileges only when a deterministic safety condition is met (otherwise return an error and do not change state).
-- Backend: Ensure successful host recovery makes the caller pass existing admin checks used by current admin-only functions.
-- Frontend: Add a UI path on admin-only pages for non-admin users that shows access denied by default, and conditionally shows a “Become Host / Claim Host Access” call-to-action when host recovery is available.
-- Frontend: Implement React Query hooks for host recovery availability (query) and host recovery action (mutation), and on success invalidate/refetch admin-related queries so the UI updates without a full reload.
-- Frontend: Provide clear English loading and success/error feedback when attempting host recovery.
+- Extend member profiles to store an optional contact email, and maintain a case-insensitive email-to-principal lookup that stays in sync when the email is added/updated/cleared.
+- Add an admin-only backend method to grant host/admin role to the principal associated with a provided email, with clear errors for unauthorized callers or unknown emails.
+- Update the profile setup UI to include an optional Email field with basic validation, trimming, and helper text clarifying it’s only for admin lookup (not login).
+- Add an admin-only control on the Admin Approvals page to enter an email and grant host/admin access, showing success/error feedback.
+- Extend the React Query hooks with a grant-by-email mutation and invalidate relevant admin/authorization queries after success.
 
-**User-visible outcome:** If a user visits an admin-only area without admin access, they see access denied; when recovery is allowed they can click a button to become host/admin again and immediately gain access after success.
+**User-visible outcome:** Approved users can optionally add a contact email to their profile, and admins can enter an email on the Admin Approvals page to grant host/admin access to the account that owns that email (with clear success/error messages).

@@ -1,12 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 7,
+  "projectStateVersion": 11,
   "summary": "Website for an event management team (\"I Conclave\") with an ancient Japanese theme, featuring user login, member authorization/management, idea sharing/storage, viewing and commenting, a progress tracker, and user profile pages showing each person's ideas.",
   "architectural_notes": [
-    "Current host/admin is determined by first authenticated sign-in; need a safe mechanism to reassign/reset host when the original host is unavailable or mis-assigned."
+    "Current host/admin is determined by first authenticated sign-in; need a safe mechanism to reassign/reset host when the original host is unavailable or mis-assigned.",
+    "Host/admin assignment should be based on Internet Identity principal (not email); if supporting email-based requests, an explicit mapping/verification flow is required."
   ],
-  "known_issues": [],
-  "isFixRequest": true,
+  "known_issues": [
+    "User requested granting host access to an email address, but current auth model is Internet Identity (principal-based); may not support email-based host assignment without additional mapping flow."
+  ],
+  "isFixRequest": false,
   "existing_features": [
     {
       "id": "feature-implement-internet-identity-authentication-so-users-can-sign-in-out-and-the-app-can-identify-the-current-user-principal-for-creating-updating-content",
@@ -111,6 +114,54 @@
         "REQ-14"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-update-the-app-typography-to-use-japanese-style-font-families-while-keeping-all-user-facing-text-in-english-including-a-japanese-appropriate-display-font-for-headings-and-a-clean-japanese-capable-sans-serif-for-body-text-and-apply-these-font-classes-consistently-across-the-header-landing-page-and-core-pages",
+      "title": "Update the app typography to use Japanese-style font families (while keeping all user-facing text in English), including a Japanese-appropriate display font for headings and a clean Japanese-capable sans/serif for body text, and apply these font classes consistently across the header, landing page, and core pages.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refine-the-visual-theme-to-be-cleaner-and-more-minimal-while-retaining-japanese-inspiration-reduce-heavy-parchment-texture-feel-increase-whitespace-soften-borders-shadows-and-keep-accent-usage-restrained-and-consistent-in-both-light-and-dark-modes",
+      "title": "Refine the visual theme to be cleaner and more minimal while retaining Japanese inspiration: reduce heavy parchment/texture feel, increase whitespace, soften borders/shadows, and keep accent usage restrained and consistent in both light and dark modes.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-additional-japanese-visual-elements-to-the-ui-in-a-subtle-clean-way-e-g-traditional-pattern-accents-refined-dividers-small-corner-motifs-and-integrate-them-into-existing-layouts-notably-the-landing-page-and-shared-layout-as-static-frontend-assets",
+      "title": "Add additional Japanese visual elements to the UI in a subtle, clean way (e.g., traditional pattern accents, refined dividers, small corner motifs), and integrate them into existing layouts (notably the Landing page and shared layout) as static frontend assets.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-profile-setup-ux-to-allow-a-signed-in-approved-admin-user-to-optionally-provide-a-contact-email-address-including-basic-validation-and-clear-english-helper-text-explaining-that-email-is-used-only-for-admin-lookup-not-for-login",
+      "title": "Update the profile setup UX to allow a signed-in approved/admin user to optionally provide a contact email address, including basic validation and clear English helper text explaining that email is used only for admin lookup (not for login).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-ui-control-on-the-admin-approvals-page-to-grant-host-admin-access-by-entering-an-email-address-e-g-divi241207-gmail-com-with-success-error-feedback-in-english",
+      "title": "Add an admin UI control on the Admin Approvals page to grant host/admin access by entering an email address (e.g., divi241207@gmail.com), with success/error feedback in English.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-react-query-hooks-layer-to-support-granting-admin-host-access-by-email-and-ensure-relevant-admin-authorization-queries-are-invalidated-after-success",
+      "title": "Extend the React Query hooks layer to support granting admin/host access by email and ensure relevant admin/authorization queries are invalidated after success.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -167,6 +218,34 @@
       "summary": "Implement a safe backend “host recovery” mechanism that allows the currently signed-in user to become the host/admin again when they do not currently have host controls, without allowing arbitrary privilege escalation when an active host/admin already exists.",
       "reqIds": [
         "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Update UI to a cleaner ancient Japanese-inspired theme including Japanese-style fonts and additional Japanese design elements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add an admin/host management capability to transfer/assign Host (admin) access to a specific user account (requested for divi241207@gmail.com)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add backend support to associate an optional contact email address with each member profile, so an admin can look up a member by email for administrative actions.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add an admin-only backend method to grant host/admin role to a member by email address, enabling the current host/admin to give admin access to the account that owns the email \"divi241207@gmail.com\" once that account has set its email in its profile.",
+      "reqIds": [
+        "REQ-19"
       ],
       "status": "pending"
     }

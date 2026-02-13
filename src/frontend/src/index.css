@@ -4,62 +4,62 @@
 
 @layer base {
     :root {
-        --radius: 0.25rem;
-        /* Parchment/washi paper background */
-        --background: 0.96 0.015 45;
-        --foreground: 0.20 0.01 30;
-        /* Card surfaces - slightly lighter parchment */
-        --card: 0.98 0.012 50;
-        --card-foreground: 0.20 0.01 30;
-        --popover: 0.98 0.012 50;
-        --popover-foreground: 0.20 0.01 30;
-        /* Deep sumi ink primary */
-        --primary: 0.22 0.015 30;
-        --primary-foreground: 0.98 0.012 50;
-        /* Subtle gray secondary */
-        --secondary: 0.88 0.008 40;
-        --secondary-foreground: 0.22 0.015 30;
-        --muted: 0.92 0.008 45;
-        --muted-foreground: 0.50 0.01 30;
-        /* Dark red accent (traditional Japanese red) */
-        --accent: 0.45 0.18 15;
-        --accent-foreground: 0.98 0.012 50;
+        --radius: 0.5rem;
+        /* Clean white background with subtle warmth */
+        --background: 0.99 0.005 60;
+        --foreground: 0.25 0.01 240;
+        /* Card surfaces - pure white with subtle shadow */
+        --card: 1.0 0.002 60;
+        --card-foreground: 0.25 0.01 240;
+        --popover: 1.0 0.002 60;
+        --popover-foreground: 0.25 0.01 240;
+        /* Deep charcoal primary */
+        --primary: 0.28 0.015 240;
+        --primary-foreground: 0.98 0.005 60;
+        /* Soft gray secondary */
+        --secondary: 0.94 0.005 240;
+        --secondary-foreground: 0.28 0.015 240;
+        --muted: 0.96 0.005 240;
+        --muted-foreground: 0.55 0.01 240;
+        /* Refined red accent (Japanese vermillion) */
+        --accent: 0.52 0.20 25;
+        --accent-foreground: 0.99 0.005 60;
         --destructive: 0.55 0.22 25;
-        --destructive-foreground: 0.98 0.012 50;
-        /* Subtle borders */
-        --border: 0.85 0.01 40;
-        --input: 0.85 0.01 40;
-        --ring: 0.45 0.18 15;
-        --chart-1: 0.45 0.18 15;
-        --chart-2: 0.60 0.12 180;
+        --destructive-foreground: 0.99 0.005 60;
+        /* Minimal borders */
+        --border: 0.90 0.005 240;
+        --input: 0.90 0.005 240;
+        --ring: 0.52 0.20 25;
+        --chart-1: 0.52 0.20 25;
+        --chart-2: 0.60 0.12 200;
         --chart-3: 0.50 0.10 280;
         --chart-4: 0.70 0.15 90;
         --chart-5: 0.55 0.14 320;
     }
 
     .dark {
-        /* Dark sumi ink background */
-        --background: 0.18 0.015 30;
-        --foreground: 0.95 0.01 50;
-        --card: 0.22 0.015 30;
-        --card-foreground: 0.95 0.01 50;
-        --popover: 0.22 0.015 30;
-        --popover-foreground: 0.95 0.01 50;
-        /* Light parchment primary in dark mode */
-        --primary: 0.92 0.012 50;
-        --primary-foreground: 0.20 0.015 30;
-        --secondary: 0.28 0.015 30;
-        --secondary-foreground: 0.95 0.01 50;
-        --muted: 0.28 0.015 30;
-        --muted-foreground: 0.65 0.01 40;
+        /* Deep charcoal background */
+        --background: 0.20 0.015 240;
+        --foreground: 0.96 0.005 60;
+        --card: 0.24 0.015 240;
+        --card-foreground: 0.96 0.005 60;
+        --popover: 0.24 0.015 240;
+        --popover-foreground: 0.96 0.005 60;
+        /* Light primary in dark mode */
+        --primary: 0.94 0.005 60;
+        --primary-foreground: 0.25 0.015 240;
+        --secondary: 0.30 0.015 240;
+        --secondary-foreground: 0.96 0.005 60;
+        --muted: 0.30 0.015 240;
+        --muted-foreground: 0.65 0.01 240;
         /* Brighter red accent for dark mode */
-        --accent: 0.55 0.22 15;
-        --accent-foreground: 0.98 0.012 50;
+        --accent: 0.58 0.24 25;
+        --accent-foreground: 0.99 0.005 60;
         --destructive: 0.60 0.24 20;
-        --destructive-foreground: 0.98 0.012 50;
-        --border: 0.30 0.015 30;
-        --input: 0.30 0.015 30;
-        --ring: 0.55 0.22 15;
+        --destructive-foreground: 0.99 0.005 60;
+        --border: 0.32 0.015 240;
+        --input: 0.32 0.015 240;
+        --ring: 0.58 0.24 25;
     }
 
     * {
@@ -68,13 +68,14 @@
     
     body {
         @apply bg-background text-foreground;
-        font-feature-settings: "kern" 1, "liga" 1;
+        font-feature-settings: "kern" 1, "liga" 1, "palt" 1;
+        font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
     }
 }
 
 @layer components {
     .japanese-divider {
-        background-image: url('/assets/generated/ic-divider.dim_1200x120.png');
+        background-image: url('/assets/generated/ic-divider-clean.dim_1200x120.png');
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center;
@@ -82,5 +83,60 @@
         width: 100%;
         max-width: 600px;
         margin: 0 auto;
+    }
+    
+    .seigaiha-pattern {
+        position: relative;
+    }
+    
+    .seigaiha-pattern::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('/assets/generated/ic-pattern-seigaiha.dim_1024x1024.png');
+        background-size: 512px 512px;
+        background-repeat: repeat;
+        opacity: 0.03;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    .corner-motif-tl {
+        position: relative;
+    }
+    
+    .corner-motif-tl::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        background-image: url('/assets/generated/ic-corner-motif.dim_512x512.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.08;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    .corner-motif-br {
+        position: relative;
+    }
+    
+    .corner-motif-br::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        background-image: url('/assets/generated/ic-corner-motif.dim_512x512.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.08;
+        pointer-events: none;
+        transform: rotate(180deg);
+        z-index: 0;
     }
 }

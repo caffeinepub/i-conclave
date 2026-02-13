@@ -2,8 +2,28 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-frontend-ui-path-for-users-to-regain-host-admin-controls-when-the-backend-indicates-host-recovery-is-allowed-including-a-clear-call-to-action-and-success-error-feedback-in-english",
-      "featureTitle": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
+      "featureId": "feature-update-the-profile-setup-ux-to-allow-a-signed-in-approved-admin-user-to-optionally-provide-a-contact-email-address-including-basic-validation-and-clear-english-helper-text-explaining-that-email-is-used-only-for-admin-lookup-not-for-login",
+      "featureTitle": "Update the profile setup UX to allow a signed-in approved/admin user to optionally provide a contact email address, including basic validation and clear English helper text explaining that email is used only for admin lookup (not for login).",
+      "files": [
+        "frontend/src/components/auth/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-ui-control-on-the-admin-approvals-page-to-grant-host-admin-access-by-entering-an-email-address-e-g-divi241207-gmail-com-with-success-error-feedback-in-english",
+      "featureTitle": "Add an admin UI control on the Admin Approvals page to grant host/admin access by entering an email address (e.g., divi241207@gmail.com), with success/error feedback in English.",
       "files": [
         "frontend/src/pages/AdminApprovalsPage.tsx"
       ],
@@ -17,13 +37,13 @@
         "user-approval@3.0.0"
       ],
       "testIds": [
-        "REQ-13"
+        "REQ-21"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-extend-the-react-query-hooks-layer-to-support-the-host-recovery-query-mutation-and-integrate-it-into-the-existing-admin-authorization-query-invalidation-patterns",
-      "featureTitle": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+      "featureId": "feature-extend-the-react-query-hooks-layer-to-support-granting-admin-host-access-by-email-and-ensure-relevant-admin-authorization-queries-are-invalidated-after-success",
+      "featureTitle": "Extend the React Query hooks layer to support granting admin/host access by email and ensure relevant admin/authorization queries are invalidated after success.",
       "files": [
         "frontend/src/hooks/useQueries.ts"
       ],
@@ -37,7 +57,7 @@
         "user-approval@3.0.0"
       ],
       "testIds": [
-        "REQ-14"
+        "REQ-22"
       ],
       "confidence": "high"
     }

@@ -1,82 +1,127 @@
 {
   "kind": "build_request",
-  "title": "Add host recovery flow to force current user to become host/admin again",
+  "title": "Grant host/admin access to a user identified by email (divi241207@gmail.com)",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-12",
-      "text": "Implement a safe backend “host recovery” mechanism that allows the currently signed-in user to become the host/admin again when they do not currently have host controls, without allowing arbitrary privilege escalation when an active host/admin already exists.",
+      "id": "REQ-18",
+      "text": "Add backend support to associate an optional contact email address with each member profile, so an admin can look up a member by email for administrative actions.",
       "target": "backend",
       "source": {
         "messageIds": [
-          "msg-4",
-          "msg-5"
+          "msg-4"
         ],
         "quotes": [
-          "If you can’t, tell me and I can update the app so you are forced to become the host again.",
-          "yes do it"
+          "give host access to divi241207@gmail.com"
         ]
       },
       "acceptanceCriteria": [
-        "Backend exposes a new API that can be called by an authenticated user to claim/reset host/admin privileges.",
-        "The host/admin claim/reset API succeeds only under an explicit, deterministic safety condition (e.g., no admin/host currently exists in state), and traps/returns an error otherwise.",
-        "After a successful claim/reset, the caller is recognized as admin by existing admin checks (e.g., the caller can access admin-only functions like listApprovals/setApproval).",
-        "Any unauthorized attempt to claim/reset host/admin when the safety condition is not met fails without modifying state."
+        "MemberProfile is extended to include an optional email field (e.g., nullable/optional Text) while remaining backward-compatible for existing profiles.",
+        "When a user saves their member profile, the backend stores the email (if provided) and maintains a lookup so that the email can be used to find the owning Principal.",
+        "Email matching is case-insensitive and trims leading/trailing whitespace.",
+        "If an email is updated or cleared, the lookup index is updated accordingly so stale mappings are not retained.",
+        "No authentication or authorization is based on email alone; Internet Identity principal remains the source of identity."
       ]
     },
     {
-      "id": "REQ-13",
-      "text": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
-      "target": "frontend",
+      "id": "REQ-19",
+      "text": "Add an admin-only backend method to grant host/admin role to a member by email address, enabling the current host/admin to give admin access to the account that owns the email \"divi241207@gmail.com\" once that account has set its email in its profile.",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-4",
-          "msg-5"
+          "msg-4"
         ],
         "quotes": [
-          "update the app so you are forced to become the host again",
-          "yes do it"
+          "give host access to divi241207@gmail.com"
         ]
       },
       "acceptanceCriteria": [
-        "When a signed-in user is not an admin and visits an admin-only area (e.g., the Member Approvals page), the UI continues to show an access denied state by default.",
-        "If host recovery is available (per a new backend query), the access denied UI also shows a button such as “Become Host” / “Claim Host Access” (exact wording in English).",
-        "Clicking the button calls a new mutation that invokes the backend host recovery API, shows a loading state, and displays a toast/message on success or failure.",
-        "On success, admin-related queries are invalidated/refetched so the Approvals navigation link appears and the admin page becomes accessible without a full page reload."
+        "A new admin-only method exists that takes an email string and assigns the admin role to the Principal mapped to that email.",
+        "If the caller is not an admin, the method traps/returns an authorization error consistent with existing admin-only methods.",
+        "If no Principal is found for the provided email, the method returns a clear error (or traps) indicating no member was found for that email.",
+        "On success, the target Principal can pass existing admin checks (i.e., the user becomes an admin/host)."
       ]
     },
     {
-      "id": "REQ-14",
-      "text": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+      "id": "REQ-20",
+      "text": "Update the profile setup UX to allow a signed-in approved/admin user to optionally provide a contact email address, including basic validation and clear English helper text explaining that email is used only for admin lookup (not for login).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-5"
+          "msg-4"
         ],
         "quotes": [
-          "yes do it"
+          "give host access to divi241207@gmail.com"
         ]
       },
       "acceptanceCriteria": [
-        "A new query hook exists to check whether host recovery is currently allowed for the current actor/identity.",
-        "A new mutation hook exists to invoke the host recovery action.",
-        "On successful host recovery, the app invalidates/refetches at least the admin-related queries (e.g., isAdmin, approvals) so UI updates immediately."
+        "ProfileSetupModal includes an optional Email input field alongside Name and Bio.",
+        "Submitting the profile sends the email field to the backend as part of the MemberProfile payload.",
+        "Client-side validation prevents obviously invalid email formats (basic check) and trims whitespace.",
+        "User-facing text stays in English and clearly indicates email is optional and not used for authentication."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Add an admin UI control on the Admin Approvals page to grant host/admin access by entering an email address (e.g., divi241207@gmail.com), with success/error feedback in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "give host access to divi241207@gmail.com"
+        ]
+      },
+      "acceptanceCriteria": [
+        "AdminApprovalsPage includes a section visible only to admins with an email input and a \"Grant Host Access\" (or equivalent) action button.",
+        "Submitting calls a new React Query mutation that invokes the backend admin-grant-by-email method.",
+        "On success, a toast confirms that admin access was granted to the account with that email.",
+        "On failure (email not found / unauthorized / other), a toast shows a helpful English error message (e.g., instructing the target user to sign in and add the email to their profile if not found)."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Extend the React Query hooks layer to support granting admin/host access by email and ensure relevant admin/authorization queries are invalidated after success.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "give host access to divi241207@gmail.com"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new hook (mutation) exists for the grant-by-email operation and is used by the Admin Approvals page.",
+        "After a successful grant, queries such as ['isAdmin'], ['approvals'], and other admin-related caches are invalidated following the established pattern in useRecoverHost/useSetApproval.",
+        "Loading and error states are handled without breaking existing pages."
       ]
     }
   ],
   "constraints": [
     "Backend must remain a single Motoko actor with all logic in backend/main.mo.",
-    "Do not edit files under frontend/src/components/ui (read-only UI primitives must be composed, not modified).",
-    "Do not edit immutable hook paths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
-    "All user-facing text must be in English."
+    "Do not edit files under frontend/src/components/ui (read-only UI primitives). Compose them instead.",
+    "Use English for all user-facing text.",
+    "Do not introduce third-party authentication; Internet Identity (principal-based) remains the only authentication mechanism."
   ],
   "nonGoals": [
-    "Adding third-party authentication providers (only Internet Identity is supported).",
-    "Implementing notifications (email/SMS/push) for approvals or host changes.",
-    "Adding external databases or off-canister storage."
+    "Do not implement email-based login, password resets, or sending/receiving emails.",
+    "Do not integrate external identity providers (Google, Auth0, etc.).",
+    "Do not add any external database or off-chain storage."
   ],
   "imageRequirements": {
     "required": [],
     "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
   }
 }

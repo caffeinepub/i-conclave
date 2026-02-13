@@ -1,11 +1,14 @@
-import { useIsCallerAdmin, useListApprovals, useSetApproval, useCanRecoverHost, useRecoverHost } from '../hooks/useQueries';
+import { useState } from 'react';
+import { useIsCallerAdmin, useListApprovals, useSetApproval, useCanRecoverHost, useRecoverHost, useGrantAdminByEmail } from '../hooks/useQueries';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ApprovalStatus } from '../backend';
 import { toast } from 'sonner';
-import { Shield, Loader2, CheckCircle, XCircle, Clock, Crown } from 'lucide-react';
+import { Shield, Loader2, CheckCircle, XCircle, Clock, Crown, Mail } from 'lucide-react';
 
 export default function AdminApprovalsPage() {
   const { data: isAdmin, isLoading: adminLoading } = useIsCallerAdmin();
@@ -13,6 +16,8 @@ export default function AdminApprovalsPage() {
   const { data: canRecover, isLoading: canRecoverLoading } = useCanRecoverHost();
   const setApproval = useSetApproval();
   const recoverHost = useRecoverHost();
+  const grantAdminByEmail = useGrantAdminByEmail();
+  const [grantEmail, setGrantEmail] = useState('');
 
   const handleApprove = async (principal: string) => {
     try {
@@ -48,6 +53,33 @@ export default function AdminApprovalsPage() {
       console.error('Failed to recover host:', error);
       const errorMessage = error?.message || 'Failed to claim host access';
       toast.error(errorMessage);
+    }
+  };
+
+  const handleGrantAdminByEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedEmail = grantEmail.trim();
+    
+    if (!trimmedEmail) {
+      toast.error('Please enter an email address');
+      return;
+    }
+
+    try {
+      await grantAdminByEmail.mutateAsync(trimmedEmail);
+      toast.success(`Admin access granted to account with email: ${trimmedEmail}`);
+      setGrantEmail('');
+    } catch (error: any) {
+      console.error('Failed to grant admin by email:', error);
+      const errorMessage = error?.message || '';
+      
+      if (errorMessage.includes('User not found')) {
+        toast.error('No member found with that email. Please ask the user to sign in and add this email to their profile.');
+      } else if (errorMessage.includes('Unauthorized')) {
+        toast.error('You do not have permission to grant admin access.');
+      } else {
+        toast.error('Failed to grant admin access. Please try again.');
+      }
     }
   };
 
@@ -145,66 +177,114 @@ export default function AdminApprovalsPage() {
           </p>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>All Users ({approvals.length})</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {approvalsLoading ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-              </div>
-            ) : approvals.length === 0 ? (
-              <p className="text-center text-muted-foreground py-8">No users found</p>
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Principal</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {approvals.map((approval) => (
-                      <TableRow key={approval.principal.toString()}>
-                        <TableCell className="font-mono text-xs">
-                          {approval.principal.toString().slice(0, 20)}...
-                        </TableCell>
-                        <TableCell>{getStatusBadge(approval.status)}</TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
-                            {approval.status !== ApprovalStatus.approved && (
-                              <Button
-                                size="sm"
-                                variant="default"
-                                onClick={() => handleApprove(approval.principal.toString())}
-                                disabled={setApproval.isPending}
-                              >
-                                Approve
-                              </Button>
-                            )}
-                            {approval.status !== ApprovalStatus.rejected && (
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                onClick={() => handleReject(approval.principal.toString())}
-                                disabled={setApproval.isPending}
-                              >
-                                Reject
-                              </Button>
-                            )}
-                          </div>
-                        </TableCell>
+        <div className="space-y-6">
+          {/* Grant Admin by Email Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Mail className="h-5 w-5" />
+                Grant Host Access by Email
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleGrantAdminByEmail} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="grant-email">Email Address</Label>
+                  <Input
+                    id="grant-email"
+                    type="email"
+                    value={grantEmail}
+                    onChange={(e) => setGrantEmail(e.target.value)}
+                    placeholder="user@example.com"
+                    disabled={grantAdminByEmail.isPending}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Grant admin access to a member by their email address. The user must have signed in and added this email to their profile.
+                  </p>
+                </div>
+                <Button
+                  type="submit"
+                  disabled={grantAdminByEmail.isPending}
+                  className="gap-2"
+                >
+                  {grantAdminByEmail.isPending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Granting Access...
+                    </>
+                  ) : (
+                    <>
+                      <Crown className="h-4 w-4" />
+                      Grant Host Access
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* User Approvals Table */}
+          <Card>
+            <CardHeader>
+              <CardTitle>All Users ({approvals.length})</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {approvalsLoading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              ) : approvals.length === 0 ? (
+                <p className="text-center text-muted-foreground py-8">No users found</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Principal</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                    </TableHeader>
+                    <TableBody>
+                      {approvals.map((approval) => (
+                        <TableRow key={approval.principal.toString()}>
+                          <TableCell className="font-mono text-xs">
+                            {approval.principal.toString().slice(0, 20)}...
+                          </TableCell>
+                          <TableCell>{getStatusBadge(approval.status)}</TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                              {approval.status !== ApprovalStatus.approved && (
+                                <Button
+                                  size="sm"
+                                  variant="default"
+                                  onClick={() => handleApprove(approval.principal.toString())}
+                                  disabled={setApproval.isPending}
+                                >
+                                  Approve
+                                </Button>
+                              )}
+                              {approval.status !== ApprovalStatus.rejected && (
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  onClick={() => handleReject(approval.principal.toString())}
+                                  disabled={setApproval.isPending}
+                                >
+                                  Reject
+                                </Button>
+                              )}
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </main>
   );

@@ -28,7 +28,11 @@ export interface Idea {
   'progress' : bigint,
   'timestamp' : Time,
 }
-export interface MemberProfile { 'bio' : string, 'name' : string }
+export interface MemberProfile {
+  'bio' : string,
+  'name' : string,
+  'email' : [] | [string],
+}
 export type Status = { 'notStarted' : null } |
   { 'done' : null } |
   { 'blocked' : null } |
@@ -48,6 +52,7 @@ export interface _SERVICE {
   'assignRole' : ActorMethod<[Principal, UserRole], undefined>,
   'canRecoverHost' : ActorMethod<[], boolean>,
   'createIdea' : ActorMethod<[string, string, [] | [Array<string>]], bigint>,
+  'findMemberByEmail' : ActorMethod<[string], [] | [Principal]>,
   'getAllIdeas' : ActorMethod<[], Array<Idea>>,
   'getCallerMemberProfile' : ActorMethod<[], [] | [MemberProfile]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
@@ -55,6 +60,7 @@ export interface _SERVICE {
   'getIdea' : ActorMethod<[bigint], [] | [Idea]>,
   'getMemberIdeas' : ActorMethod<[Principal], Array<Idea>>,
   'getMemberProfile' : ActorMethod<[Principal], [] | [MemberProfile]>,
+  'grantAdminByEmail' : ActorMethod<[string], undefined>,
   'initialize' : ActorMethod<[], undefined>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
   'isCallerApproved' : ActorMethod<[], boolean>,

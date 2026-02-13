@@ -63,13 +63,14 @@ export default {
                 sm: 'calc(var(--radius) - 4px)'
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-                serif: ['Noto Serif', 'Georgia', 'serif'],
-                display: ['Cinzel', 'serif']
+                sans: ['Noto Sans JP', 'Inter', 'system-ui', 'sans-serif'],
+                serif: ['Noto Serif JP', 'Georgia', 'serif'],
+                display: ['Zen Kaku Gothic New', 'Noto Sans JP', 'sans-serif']
             },
             boxShadow: {
-                'paper': '0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)',
-                'paper-lg': '0 4px 16px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06)'
+                'paper': '0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02)',
+                'paper-lg': '0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03)',
+                'minimal': '0 1px 2px rgba(0, 0, 0, 0.05)'
             },
             keyframes: {
                 'accordion-down': {
@@ -89,6 +90,10 @@ export default {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
                 'fade-in': 'fade-in 0.4s ease-out'
+            },
+            spacing: {
+                '18': '4.5rem',
+                '22': '5.5rem'
             }
         }
     },

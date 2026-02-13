@@ -10,24 +10,24 @@ export default function LandingPage() {
     <main className="flex-1">
       {/* Hero Section */}
       <section 
-        className="relative py-20 md:py-32 bg-cover bg-center"
-        style={{ backgroundImage: 'url(/assets/generated/ic-hero-bg.dim_1920x1080.png)' }}
+        className="relative py-24 md:py-40 bg-cover bg-center corner-motif-tl corner-motif-br overflow-hidden"
+        style={{ backgroundImage: 'url(/assets/generated/ic-hero-bg-clean.dim_1920x1080.png)' }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
         <div className="container relative z-10">
-          <div className="max-w-3xl mx-auto text-center space-y-6 animate-fade-in">
-            <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tight">
+          <div className="max-w-3xl mx-auto text-center space-y-8 animate-fade-in">
+            <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight leading-tight">
               Welcome to I Conclave
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               A collaborative space for our event management team to share ideas, track progress, and build something extraordinary together.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button size="lg" onClick={() => navigate({ to: '/ideas' })} className="gap-2">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
+              <Button size="lg" onClick={() => navigate({ to: '/ideas' })} className="gap-2 shadow-minimal">
                 Explore Ideas
                 <ArrowRight className="h-5 w-5" />
               </Button>
-              <Button size="lg" variant="outline" onClick={() => navigate({ to: '/ideas/new' })}>
+              <Button size="lg" variant="outline" onClick={() => navigate({ to: '/ideas/new' })} className="shadow-minimal">
                 Share Your Idea
               </Button>
             </div>
@@ -36,49 +36,49 @@ export default function LandingPage() {
       </section>
 
       {/* Divider */}
-      <div className="japanese-divider my-12" />
+      <div className="japanese-divider my-16" />
 
       {/* Features Section */}
-      <section className="py-16 md:py-24">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+      <section className="py-20 md:py-32 seigaiha-pattern">
+        <div className="container relative z-10">
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="font-display text-4xl md:text-5xl font-bold">
               Collaborate & Create
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               Everything you need to bring your event ideas to life
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <Card className="shadow-paper">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <Lightbulb className="h-6 w-6 text-accent" />
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <Card className="shadow-paper border-border/50 hover:shadow-paper-lg transition-shadow duration-300">
+              <CardHeader className="space-y-4">
+                <div className="h-14 w-14 rounded-xl bg-accent/10 flex items-center justify-center">
+                  <Lightbulb className="h-7 w-7 text-accent" />
                 </div>
-                <CardTitle>Share Ideas</CardTitle>
-                <CardDescription>
+                <CardTitle className="font-display text-xl">Share Ideas</CardTitle>
+                <CardDescription className="text-base leading-relaxed">
                   Post your creative concepts and event proposals for the team to explore
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card className="shadow-paper">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <MessageSquare className="h-6 w-6 text-accent" />
+            <Card className="shadow-paper border-border/50 hover:shadow-paper-lg transition-shadow duration-300">
+              <CardHeader className="space-y-4">
+                <div className="h-14 w-14 rounded-xl bg-accent/10 flex items-center justify-center">
+                  <MessageSquare className="h-7 w-7 text-accent" />
                 </div>
-                <CardTitle>Discuss Together</CardTitle>
-                <CardDescription>
+                <CardTitle className="font-display text-xl">Discuss Together</CardTitle>
+                <CardDescription className="text-base leading-relaxed">
                   Comment on ideas, provide feedback, and collaborate with your teammates
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card className="shadow-paper">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <TrendingUp className="h-6 w-6 text-accent" />
+            <Card className="shadow-paper border-border/50 hover:shadow-paper-lg transition-shadow duration-300">
+              <CardHeader className="space-y-4">
+                <div className="h-14 w-14 rounded-xl bg-accent/10 flex items-center justify-center">
+                  <TrendingUp className="h-7 w-7 text-accent" />
                 </div>
-                <CardTitle>Track Progress</CardTitle>
-                <CardDescription>
+                <CardTitle className="font-display text-xl">Track Progress</CardTitle>
+                <CardDescription className="text-base leading-relaxed">
                   Monitor the status and completion of each idea from concept to reality
                 </CardDescription>
               </CardHeader>
@@ -88,17 +88,17 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-accent/5">
+      <section className="py-20 md:py-32 bg-secondary/30">
         <div className="container">
-          <Card className="max-w-3xl mx-auto shadow-paper-lg">
-            <CardContent className="pt-8 pb-8 text-center space-y-4">
-              <h2 className="font-display text-2xl md:text-3xl font-bold">
+          <Card className="max-w-3xl mx-auto shadow-paper-lg border-border/50">
+            <CardContent className="pt-12 pb-12 text-center space-y-6">
+              <h2 className="font-display text-3xl md:text-4xl font-bold">
                 Ready to Get Started?
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-lg max-w-xl mx-auto">
                 Join the conversation and help shape the future of I Conclave
               </p>
-              <Button size="lg" onClick={() => navigate({ to: '/ideas' })} className="gap-2">
+              <Button size="lg" onClick={() => navigate({ to: '/ideas' })} className="gap-2 shadow-minimal mt-4">
                 View Ideas Board
                 <ArrowRight className="h-5 w-5" />
               </Button>

@@ -10,9 +10,10 @@ import Text "mo:core/Text";
 import MixinAuthorization "authorization/MixinAuthorization";
 import AccessControl "authorization/access-control";
 import UserApproval "user-approval/approval";
+import Migration "migration";
 
 // Specify migration function via the with-clause
-
+(with migration = Migration.run)
 actor {
   // Access Control & Authorization
   let accessControlState = AccessControl.initState();
@@ -112,9 +113,11 @@ actor {
   public type MemberProfile = {
     name : Text;
     bio : Text;
+    email : ?Text;
   };
 
   let memberProfiles = Map.empty<Principal, MemberProfile>();
+  let emailToPrincipal = Map.empty<Text, Principal>();
 
   public query ({ caller }) func getCallerMemberProfile() : async ?MemberProfile {
     // Users can view their own profile regardless of approval status
@@ -125,12 +128,41 @@ actor {
     if (not (UserApproval.isApproved(approvalState, caller) or AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only approved members can save profiles");
     };
+
+    // Remove old email mapping if it exists
+    switch (memberProfiles.get(caller)) {
+      case (null) {};
+      case (?oldProfile) {
+        switch (oldProfile.email) {
+          case (null) {};
+          case (?oldEmail) {
+            emailToPrincipal.remove(oldEmail);
+          };
+        };
+      };
+    };
+
+    // Handle email-Principal mapping
+    switch (profile.email) {
+      case (null) {};
+      case (?email) {
+        emailToPrincipal.add(email, caller);
+      };
+    };
+
     memberProfiles.add(caller, profile);
   };
 
   public query ({ caller }) func getMemberProfile(user : Principal) : async ?MemberProfile {
     // All users including guests can view profiles
     memberProfiles.get(user);
+  };
+
+  public query ({ caller }) func findMemberByEmail(email : Text) : async ?Principal {
+    if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
+      Runtime.trap("Unauthorized: Only admins can perform this action");
+    };
+    emailToPrincipal.get(email);
   };
 
   // Ideas
@@ -261,5 +293,19 @@ actor {
   public query ({ caller }) func getMemberIdeas(member : Principal) : async [Idea] {
     // All users including guests can view member's ideas
     ideas.values().toArray().filter(func(idea) { idea.author == member });
+  };
+
+  public shared ({ caller }) func grantAdminByEmail(email : Text) : async () {
+    if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
+      Runtime.trap("Unauthorized: Only admins can perform this action");
+    };
+
+    switch (emailToPrincipal.get(email)) {
+      case (null) { Runtime.trap("User not found for the given email") };
+      case (?principal) {
+        AccessControl.assignRole(accessControlState, caller, principal, #admin);
+        lastKnownAdmin := ?principal;
+      };
+    };
   };
 };

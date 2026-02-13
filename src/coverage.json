@@ -1,37 +1,54 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-13T20:39:51.779Z",
+  "generatedAt": "2026-02-13T20:58:08.848Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 2,
+    "total": 5,
+    "implemented": 3,
     "items": [
       {
-        "id": "REQ-12",
-        "summary": "Implement a safe backend “host recovery” mechanism that allows the currently signed-in user to become the host/admin again when they do not currently have host controls, without allowing arbitrary privilege escalation when an active host/admin already exists.",
+        "id": "REQ-18",
+        "summary": "Add backend support to associate an optional contact email address with each member profile, so an admin can look up a member by email for administrative actions.",
         "status": "unknown",
         "plannedFiles": [],
         "matchedFiles": []
       },
       {
-        "id": "REQ-13",
-        "summary": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
+        "id": "REQ-19",
+        "summary": "Add an admin-only backend method to grant host/admin role to a member by email address, enabling the current host/admin to give admin access to the account that owns the email \"divi241207@gmail.com\" once that account has set its email in its profile.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Update the profile setup UX to allow a signed-in approved/admin user to optionally provide a contact email address, including basic validation and clear English helper text explaining that email is used only for admin lookup (not for login).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/pages/AdminApprovalsPage.tsx",
-          "frontend/src/components/layout/AppHeader.tsx"
+          "frontend/src/components/auth/ProfileSetupModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/ProfileSetupModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Add an admin UI control on the Admin Approvals page to grant host/admin access by entering an email address (e.g., divi241207@gmail.com), with success/error feedback in English.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminApprovalsPage.tsx"
         ],
         "matchedFiles": [
           "frontend/src/pages/AdminApprovalsPage.tsx"
         ]
       },
       {
-        "id": "REQ-14",
-        "summary": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+        "id": "REQ-22",
+        "summary": "Extend the React Query hooks layer to support granting admin/host access by email and ensure relevant admin/authorization queries are invalidated after success.",
         "status": "implemented",
         "plannedFiles": [
           "frontend/src/hooks/useQueries.ts"
@@ -44,12 +61,14 @@
   },
   "changedFiles": [
     "backend/main.mo",
+    "backend/migration.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
     "frontend/src/backend.d.ts",
     "frontend/src/backend.ts",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
     "frontend/src/declarations/backend.did.d.ts",
     "frontend/src/declarations/backend.did.js",
     "frontend/src/hooks/useQueries.ts",
