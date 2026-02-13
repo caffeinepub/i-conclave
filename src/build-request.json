@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Add host recovery flow to force current user to become host/admin again",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Implement a safe backend “host recovery” mechanism that allows the currently signed-in user to become the host/admin again when they do not currently have host controls, without allowing arbitrary privilege escalation when an active host/admin already exists.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "If you can’t, tell me and I can update the app so you are forced to become the host again.",
+          "yes do it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a new API that can be called by an authenticated user to claim/reset host/admin privileges.",
+        "The host/admin claim/reset API succeeds only under an explicit, deterministic safety condition (e.g., no admin/host currently exists in state), and traps/returns an error otherwise.",
+        "After a successful claim/reset, the caller is recognized as admin by existing admin checks (e.g., the caller can access admin-only functions like listApprovals/setApproval).",
+        "Any unauthorized attempt to claim/reset host/admin when the safety condition is not met fails without modifying state."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "update the app so you are forced to become the host again",
+          "yes do it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a signed-in user is not an admin and visits an admin-only area (e.g., the Member Approvals page), the UI continues to show an access denied state by default.",
+        "If host recovery is available (per a new backend query), the access denied UI also shows a button such as “Become Host” / “Claim Host Access” (exact wording in English).",
+        "Clicking the button calls a new mutation that invokes the backend host recovery API, shows a loading state, and displays a toast/message on success or failure.",
+        "On success, admin-related queries are invalidated/refetched so the Approvals navigation link appears and the admin page becomes accessible without a full page reload."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "yes do it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new query hook exists to check whether host recovery is currently allowed for the current actor/identity.",
+        "A new mutation hook exists to invoke the host recovery action.",
+        "On successful host recovery, the app invalidates/refetches at least the admin-related queries (e.g., isAdmin, approvals) so UI updates immediately."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo.",
+    "Do not edit files under frontend/src/components/ui (read-only UI primitives must be composed, not modified).",
+    "Do not edit immutable hook paths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "All user-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Adding third-party authentication providers (only Internet Identity is supported).",
+    "Implementing notifications (email/SMS/push) for approvals or host changes.",
+    "Adding external databases or off-canister storage."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

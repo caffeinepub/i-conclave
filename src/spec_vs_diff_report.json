@@ -1,0 +1,34 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T20:39:51.776Z",
+  "summary": "Frontend adds React Query hooks (canRecoverHost/recoverHost) and an Admin Approvals access-denied UI with a “Claim Host Access” CTA, loading state, and toast feedback. Backend adds a recoverHost API and a safety check based on tracking a lastKnownAdmin, but the diff snippet does not show the required backend query API (canRecoverHost) that the frontend calls.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Backend exposes a new query/API to deterministically indicate whether host recovery is allowed (used by frontend as actor.canRecoverHost).",
+      "reason": "Frontend calls actor.canRecoverHost(), but the backend diff excerpt only shows recoverHost() being added; no canRecoverHost query/API is shown in the provided backend/main.mo snippet (diff is truncated, so it may exist, but there is no evidence).",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced a pendingHostRecovery Map state for “Pending Host Recovery Requests”.",
+      "reason": "The BuildRequest/requirements only ask for a safe host recovery claim/reset API and a query/mutation UI path; no requirement mentions storing pending host recovery requests or request timestamps.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/AdminApprovalsPage.tsx",
+    "project_state.json"
+  ]
+}

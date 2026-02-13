@@ -1,0 +1,45 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-frontend-ui-path-for-users-to-regain-host-admin-controls-when-the-backend-indicates-host-recovery-is-allowed-including-a-clear-call-to-action-and-success-error-feedback-in-english",
+      "featureTitle": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
+      "files": [
+        "frontend/src/pages/AdminApprovalsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-the-react-query-hooks-layer-to-support-the-host-recovery-query-mutation-and-integrate-it-into-the-existing-admin-authorization-query-invalidation-patterns",
+      "featureTitle": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "user-approval@3.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Host recovery UI flow and React Query integration",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Add an admin-area access denied state that optionally offers a safe “Claim Host Access” call-to-action with success/error feedback when host recovery is allowed.",
+      "acceptanceCriteria": [
+        "When a signed-in user is not an admin and visits an admin-only area (e.g., the Member Approvals page), the UI continues to show an access denied state by default.",
+        "If host recovery is available (per a new backend query), the access denied UI also shows a button such as “Become Host” / “Claim Host Access” (exact wording in English).",
+        "Clicking the button calls a new mutation that invokes the backend host recovery API, shows a loading state, and displays a toast/message on success or failure.",
+        "On success, admin-related queries are invalidated/refetched so the Approvals navigation link appears and the admin page becomes accessible without a full page reload."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminApprovalsPage.tsx",
+          "operation": "modify",
+          "description": "Update the non-admin Access Denied UI to (1) query whether host recovery is allowed, (2) conditionally render an English CTA button (e.g., “Claim Host Access”) when allowed, (3) call the host recovery mutation with a loading/disabled state, and (4) show English success/error toast feedback; keep access denied as the default view when not admin. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure the admin-only Approvals navigation link reacts immediately after host recovery by relying on the existing isAdmin query state (no new navigation routes); confirm it updates when admin-related queries are invalidated/refetched. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Extend the React Query hooks layer with host recovery query/mutation hooks and integrate them into existing admin query invalidation patterns.",
+      "acceptanceCriteria": [
+        "A new query hook exists to check whether host recovery is currently allowed for the current actor/identity.",
+        "A new mutation hook exists to invoke the host recovery action.",
+        "On successful host recovery, the app invalidates/refetches at least the admin-related queries (e.g., isAdmin, approvals) so UI updates immediately."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query hooks for host recovery: a query hook to read whether host recovery is allowed (calling the backend capability), and a mutation hook to trigger host recovery. On success, invalidate/refetch admin-related cached queries at minimum: ['isAdmin'], ['approvals'], and any other relevant admin-gated lists (e.g., ['members']) so the UI updates immediately without reload. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Website for an event management team (\"I Conclave\") with an ancient Japanese theme, featuring user login, member authorization/management, idea sharing/storage, viewing and commenting, a progress tracker, and user profile pages showing each person's ideas.",
+  "architectural_notes": [
+    "Current host/admin is determined by first authenticated sign-in; need a safe mechanism to reassign/reset host when the original host is unavailable or mis-assigned."
+  ],
+  "known_issues": [],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-so-users-can-sign-in-out-and-the-app-can-identify-the-current-user-principal-for-creating-updating-content",
+      "title": "Implement Internet Identity authentication so users can sign in/out and the app can identify the current user principal for creating/updating content.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-ideas-module-where-authenticated-users-can-create-and-store-ideas-for-the-i-conclave-event-including-at-minimum-title-description-optional-tags-author-and-timestamps-all-users-can-view-the-list-and-details",
+      "title": "Create an Ideas module where authenticated users can create and store ideas for the I Conclave event, including at minimum: title, description, optional tags, author, and timestamps; all users can view the list and details.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-commenting-system-on-ideas-where-authenticated-users-can-post-comments-and-all-users-can-read-comments-include-comment-author-and-timestamp",
+      "title": "Add a commenting system on ideas where authenticated users can post comments and all users can read comments; include comment author and timestamp.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-progress-tracker-tied-to-each-idea-that-allows-authenticated-users-to-track-progress-using-a-clear-status-model-e-g-not-started-in-progress-blocked-done-and-a-numeric-progress-value-0-100-with-the-ability-to-update-progress-over-time",
+      "title": "Add a progress tracker tied to each idea that allows authenticated users to track progress using a clear status model (e.g., Not started / In progress / Blocked / Done) and a numeric progress value (0–100%), with the ability to update progress over time.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-core-pages-and-navigation-for-the-site-a-public-landing-page-for-i-conclave-an-ideas-board-page-list-an-idea-detail-page-with-comments-progress-and-an-authenticated-create-idea-flow",
+      "title": "Provide core pages and navigation for the site: a public landing page for “I Conclave”, an Ideas board page (list), an Idea detail page (with comments + progress), and an authenticated create-idea flow.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-ancient-japanese-inspired-visual-theme-across-the-ui-colors-typography-spacing-and-components-suitable-for-an-event-management-team-portal-using-english-for-all-user-facing-text",
+      "title": "Apply a cohesive ancient Japanese-inspired visual theme across the UI (colors, typography, spacing, and components) suitable for an event management team portal, using English for all user-facing text.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-custom-static-visual-assets-that-match-the-ancient-japanese-theme-and-use-them-in-the-ui-as-static-files-do-not-serve-images-via-the-backend",
+      "title": "Generate and include custom static visual assets that match the ancient Japanese theme and use them in the UI as static files (do not serve images via the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-host-admin-controlled-membership-authorization-flow-so-a-designated-host-can-approve-members-before-they-can-create-ideas-comment-update-progress-or-edit-profiles",
+      "title": "Implement a host/admin-controlled membership authorization flow so a designated host can approve members before they can create ideas, comment, update progress, or edit profiles.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-public-member-directory-page-that-lists-all-members-at-minimum-display-name-if-available-and-principal-as-a-fallback-and-links-to-an-individual-member-profile-page",
+      "title": "Add a public member directory page that lists all members (at minimum: display name if available, and principal as a fallback) and links to an individual member profile page.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-individual-member-profile-page-that-shows-the-member-s-profile-information-and-a-list-of-ideas-authored-by-that-member-with-each-idea-linking-to-its-idea-detail-page",
+      "title": "Add an individual member profile page that shows the member’s profile information and a list of ideas authored by that member, with each idea linking to its Idea Detail page.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-idea-ids-first-class-in-the-api-so-the-frontend-does-not-derive-ids-from-array-indices-and-update-all-idea-list-detail-navigation-to-use-the-canonical-backend-idea-ids",
+      "title": "Make idea IDs first-class in the API so the frontend does not derive IDs from array indices, and update all idea list/detail navigation to use the canonical backend idea IDs.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-frontend-ui-path-for-users-to-regain-host-admin-controls-when-the-backend-indicates-host-recovery-is-allowed-including-a-clear-call-to-action-and-success-error-feedback-in-english",
+      "title": "Add a frontend UI path for users to regain host/admin controls when the backend indicates host recovery is allowed, including a clear call-to-action and success/error feedback in English.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-react-query-hooks-layer-to-support-the-host-recovery-query-mutation-and-integrate-it-into-the-existing-admin-authorization-query-invalidation-patterns",
+      "title": "Extend the React Query hooks layer to support the host recovery query/mutation and integrate it into the existing admin/authorization query invalidation patterns.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create event management team website for \"I Conclave\" with ancient Japanese theme/design",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User authentication (login) for the site",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Idea sharing module: users can create, share, and store ideas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Community interaction: users can view others' ideas and comment on them",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add a progress tracker feature (track progress of ideas/tasks)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a host/admin role to authorize/manage members (approve access)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add public member directory + individual user profile pages showing each person's ideas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a way to force/reset/assign the Host (admin) user so the requester becomes the host again if they don't currently have host controls",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement a safe backend “host recovery” mechanism that allows the currently signed-in user to become the host/admin again when they do not currently have host controls, without allowing arbitrary privilege escalation when an active host/admin already exists.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "I Conclave",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
